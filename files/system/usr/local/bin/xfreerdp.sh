@@ -120,10 +120,15 @@ while true; do
     set -e
     unset CRED_PASS
 
-    if [[ $rdp_exit -eq 0 ]]; then
-        rm -f "$rdp_output"
-        break
-    fi
+    # xfreerdp exits with the server's disconnect reason. 11 is a disconnect
+    # by the user, 12 is a logoff by the user.
+    case "$rdp_exit" in
+        0|11|12)
+            rm -f "$rdp_output"
+            log "RDP session ended by user (exit code $rdp_exit)"
+            break
+            ;;
+    esac
 
     if grep -qE "ERRCONNECT_LOGON_FAILURE|ERRCONNECT_ACCOUNT|ERRCONNECT_PASSWORD|NLA Authentication failure" "$rdp_output"; then
         rm -f "$rdp_output"
