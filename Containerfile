@@ -8,7 +8,7 @@ COPY *.pub /keys/
 COPY env /env
 
 # Base Image
-FROM quay.io/almalinuxorg/almalinux-bootc:10.3@sha256:84f7379df71d89b6bca275b43892120fd98199d62cb109ed998116f89150b886
+FROM quay.io/almalinuxorg/almalinux-bootc:10.3@sha256:1006130a05d9cee08e07d25bebeacdd708d1f94281f09f7a1211436fe520cfcf
 
 ARG IMAGE_NAME
 ARG IMAGE_REGISTRY
